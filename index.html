@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Structures & Algorithms</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<header>Data Structures & Algorithms Project</header>
+
+<nav>
+  <ul>
+    <li><a href="#" onclick="show('algorithms')" class="active-tab">Algorithms</a></li>
+    <li><a href="#" onclick="show('pseudocode')">Pseudocode</a></li>
+    <li><a href="#" onclick="show('ds')">Data Structures</a></li>
+  </ul>
+</nav>
+
+<section id="algorithms" class="card active">
+  <h2>10 Algorithms</h2>
+
+  <ol>
+    <li>Linear Search</li>
+    <li>Binary Search</li>
+    <li>Bubble Sort</li>
+    <li>Selection Sort</li>
+    <li>Insertion Sort</li>
+    <li>Factorial (Recursive)</li>
+    <li>Fibonacci (Recursive)</li>
+    <li>GCD (Euclid)</li>
+    <li>Prime Check</li>
+    <li>Reverse Array</li>
+  </ol>
+</section>
+
+<section id="pseudocode" class="card">
+  <h2>10 Pseudocode</h2>
+
+  <pre>
+1. Hello World
+BEGIN
+  PRINT "Hello, World!"
+END
+  </pre>
+
+  <pre>
+2. Sum of Two Numbers
+BEGIN
+  INPUT num1, num2
+  sum ← num1 + num2
+  PRINT sum
+END
+  </pre>
+
+  <pre>
+3. Check Even or Odd
+BEGIN
+  INPUT number
+  IF number MOD 2 = 0 THEN
+    PRINT "Even"
+  ELSE
+    PRINT "Odd"
+  ENDIF
+END
+  </pre>
+
+  <pre>
+4. Find Largest of Three Numbers
+BEGIN
+  INPUT a, b, c
+  IF a > b AND a > c THEN
+    PRINT a
+  ELSE IF b > c THEN
+    PRINT b
+  ELSE
+    PRINT c
+  ENDIF
+END
+  </pre>
+
+  <pre>
+5. Factorial (Iterative)
+BEGIN
+  INPUT n
+  fact ← 1
+  FOR i ← 1 TO n DO
+    fact ← fact * i
+  ENDFOR
+  PRINT fact
+END
+  </pre>
+
+  <pre>
+6. Reverse a String
+BEGIN
+  INPUT text
+  reversed ← ""
+  FOR i ← LENGTH(text) DOWNTO 1 DO
+    reversed ← reversed + text[i]
+  ENDFOR
+  PRINT reversed
+END
+  </pre>
+
+  <pre>
+7. Linear Search
+BEGIN
+  INPUT array, target
+  FOR i ← 1 TO LENGTH(array) DO
+    IF array[i] = target THEN
+      PRINT "Found at position", i
+      EXIT
+    ENDIF
+  ENDFOR
+  PRINT "Not Found"
+END
+  </pre>
+
+  <pre>
+8. Bubble Sort
+BEGIN
+  INPUT array
+  FOR i ← 1 TO LENGTH(array)-1 DO
+    FOR j ← 1 TO LENGTH(array)-i DO
+      IF array[j] > array[j+1] THEN
+        SWAP array[j], array[j+1]
+      ENDIF
+    ENDFOR
+  ENDFOR
+  PRINT array
+END
+  </pre>
+
+  <pre>
+9. Check Palindrome
+BEGIN
+  INPUT word
+  reversed ← REVERSE(word)
+  IF word = reversed THEN
+    PRINT "Palindrome"
+  ELSE
+    PRINT "Not Palindrome"
+  ENDIF
+END
+  </pre>
+
+  <pre>
+10. Simple ATM Withdrawal
+BEGIN
+  INPUT balance, withdrawAmount
+  IF withdrawAmount <= balance THEN
+    balance ← balance - withdrawAmount
+    PRINT "Withdrawal successful. New balance:", balance
+  ELSE
+    PRINT "Insufficient funds"
+  ENDIF
+END
+  </pre>
+</section>
+
+<section id="ds" class="card">
+    <h2>Data Structures — Python Implementations</h2>
+
+    <h3>1. ARRAY</h3>
+    <pre>
+  arr = [10, 20, 30, 40, 50]
+  for x in arr:
+      print(x, end=" ")
+    </pre>
+  
+    <h3>2. STACKS — Infix to Postfix</h3>
+    <pre>
+  def precedence(op):
+      if op in ('+', '-'): return 1
+      if op in ('*', '/'): return 2
+      return 0
+  
+  def infix_to_postfix(exp):
+      stack, result = [], ""
+      for c in exp:
+          if c.isalnum():
+              result += c
+          elif c == '(':
+              stack.append(c)
+          elif c == ')':
+              while stack and stack[-1] != '(':
+                  result += stack.pop()
+              stack.pop()
+          else:
+              while stack and precedence(stack[-1]) >= precedence(c):
+                  result += stack.pop()
+              stack.append(c)
+      while stack:
+          result += stack.pop()
+      return result
+  
+  print("Postfix:", infix_to_postfix("(A+B)*C"))
+    </pre>
+  
+    <h3>3. QUEUE (Python)</h3>
+    <pre>
+  from collections import deque
+  
+  q = deque([10, 20, 30])
+  print("Front:", q[0])
+  q.popleft()
+  print("After pop, Front:", q[0])
+    </pre>
+  
+    <h3>4. TREES — Inorder, Preorder, Postorder</h3>
+    <pre>
+  class Node:
+      def __init__(self, data):
+          self.data = data
+          self.left = None
+          self.right = None
+  
+  def inorder(root):
+      if root:
+          inorder(root.left)
+          print(root.data, end=" ")
+          inorder(root.right)
+  
+  def preorder(root):
+      if root:
+          print(root.data, end=" ")
+          preorder(root.left)
+          preorder(root.right)
+  
+  def postorder(root):
+      if root:
+          postorder(root.left)
+          postorder(root.right)
+          print(root.data, end=" ")
+  
+  root = Node(1)
+  root.left = Node(2)
+  root.right = Node(3)
+  root.left.left = Node(4)
+  root.left.right = Node(5)
+  
+  print("Inorder:", end=" "); inorder(root); print()
+  print("Preorder:", end=" "); preorder(root); print()
+  print("Postorder:", end=" "); postorder(root); print()
+    </pre>
+  </section>  
+
+<footer>
+  <p>Aisha Mae A. Sebastian</p>
+  <p>BSIT-2K</p>
+</footer>
+
+<script>
+function show(id){
+  document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+  document.querySelectorAll("nav a").forEach(a => a.classList.remove("active-tab"));
+  document.getElementById(id).classList.add("active");
+  event.target.classList.add("active-tab");
+}
+</script>
+
+</body>
+</html>
